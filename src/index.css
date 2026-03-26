@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #FAF9F6;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b7280;
+  --color-accent: #1B4D3E;
+  --color-accent-light: #2D8B6F;
+  --color-accent-bg: #E8F5E9;
+  --color-danger: #B91C1C;
+  --color-danger-light: #FEE2E2;
+  --color-surface: #FFFFFF;
+  --color-border: #E5E7EB;
+
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+/* ─── Print / PDF styles ─────────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: Letter;
+    margin: 0.85in 0.9in;
+  }
+
+  html, body {
+    background: #fff !important;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a1a !important;
+  }
+
+  [data-layout="two-col"] {
+    display: block !important;
+  }
+
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  [data-print="hero"] {
+    min-height: unset !important;
+    display: block !important;
+  }
+
+  h1 { font-size: 28pt; line-height: 1.15; margin-bottom: 12pt; }
+  h2 { font-size: 16pt; line-height: 1.25; margin-top: 24pt; margin-bottom: 8pt; }
+
+  section { margin-bottom: 24pt !important; }
+
+  h2, h3 { break-after: avoid; }
+  li { break-inside: avoid; }
+
+  a[href^="http"]::after {
+    content: none;
+  }
+
+  * { border-color: #d1d5db !important; }
+}
